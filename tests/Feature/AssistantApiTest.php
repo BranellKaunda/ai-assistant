@@ -9,7 +9,7 @@ test('the assistant answers a question through the api', function () {
 
     $this->postJson('/api/assistant', ['question' => 'Who is Branell?'])
         ->assertOk()
-        ->assertExactJson(['answer' => 'Branell is a full-stack developer.']);
+        ->assertExactJson(['answer' => "<p>Branell is a full-stack developer.</p>\n"]);
 
     PersonalAssistant::assertPrompted('Who is Branell?');
 });
