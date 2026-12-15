@@ -7,10 +7,10 @@ RED='\033[0;31m'
 GREEN='\033[0;32m'
 NC='\033[0m' # No Colour
 
-echo "Welcome $USER! Beggining git workflow..."
+printf "${GREEN}Welcome $USER! Beginning git workflow...${NC}\n"
 
 git add .
-echo "'git add .' ${GREEN}successful${NC}"
+printf "${GREEN}git add .' successful${NC}\n"
 
 read -p "git commit --amend [y/N]?" CHOICE
 read -p "Commit message (leave empty to keep previous message on amend): git -m " MESSAGE
@@ -26,7 +26,7 @@ if [[ ${CHOICE^^} == "Y*" ]]; then
 else
 	#Stop and warn if creating a new commit with an empty message
 	if [ -z "$MESSAGE" ]; then
-		echo "${RED}Error:${NC} Commit message cannot be empty for a new commit. Aborting"
+		printf "${RED}Error:${NC} Commit message cannot be empty for a new commit. Aborting\n"
 		exit 1
 	fi
 
